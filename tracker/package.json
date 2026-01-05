@@ -1,0 +1,31 @@
+{
+  "name": "dsa-trainer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal DSA training system with LeetCode sync and AI-assisted workflows",
+  "workspaces": [
+    "server",
+    "client",
+    "cli"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "npm run dev --workspace=server",
+    "dev:client": "npm run dev --workspace=client",
+    "dev:ai": "node server/scripts/dummy_ai.js",
+    "start": "npm run start --workspace=server",
+    "cli": "node cli/bin/dsa.js",
+    "seed": "npm run seed --workspace=server"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "keywords": [
+    "dsa",
+    "leetcode",
+    "training",
+    "algorithms"
+  ],
+  "author": "neesh",
+  "license": "MIT"
+}
